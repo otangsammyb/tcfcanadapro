@@ -1,0 +1,18 @@
+name: Keep Supabase Alive
+
+on:
+  schedule:
+    # Runs every 3 days at 08:00 UTC so the Free plan never hits the 7-day inactivity pause
+    - cron: '0 8 */3 * *'
+  workflow_dispatch: # Allows manual 1-click run from the GitHub Actions tab
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Ping Supabase database
+        run: node keep-alive.mjs
