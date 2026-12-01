@@ -1,0 +1,24 @@
+# Ensure all visitors landing on the domain root automatically load index.html
+DirectoryIndex index.html
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Redirect explicit .html requests and /home to clean extensionless URLs
+  RewriteCond %{THE_REQUEST} \s/+index\.html[\s?] [NC]
+  RewriteRule ^index\.html$ / [R=301,L]
+
+  RewriteCond %{THE_REQUEST} \s/+([^.\s]+)\.html[\s?] [NC]
+  RewriteRule ^([^.]+)\.html$ /$1 [R=301,L]
+
+  RewriteRule ^home/?$ / [R=301,L]
+
+  # Remove trailing slash on non-directory routes (e.g. /admin/ -> /admin)
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^(.+)/$ /$1 [R=301,L]
+
+  # Internally serve extensionless routes (e.g. /admin -> admin.html)
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteCond %{REQUEST_FILENAME}\.html -f
+  RewriteRule ^([^/]+)$ $1.html [L]
+</IfModule>

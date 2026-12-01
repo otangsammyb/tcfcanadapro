@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Page introuvable — tcfcanadapro.com</title>
+  <script>
+    (function () {
+      var p = window.location.pathname;
+      // Handle trailing slashes or uppercase variants on known extensionless routes (GitHub Pages)
+      var mTrail = p.match(/^(.*\/)?(admin|dashboard|maintenance)\/+$/i);
+      if (mTrail) {
+        window.location.replace((mTrail[1] || '/') + mTrail[2].toLowerCase() + window.location.search + window.location.hash);
+        return;
+      }
+      var mCase = p.match(/^(.*\/)?(admin|dashboard|maintenance)$/i);
+      if (mCase && mCase[2] !== mCase[2].toLowerCase()) {
+        window.location.replace((mCase[1] || '/') + mCase[2].toLowerCase() + window.location.search + window.location.hash);
+        return;
+      }
+    })();
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen flex items-center justify-center p-6 font-sans">
+  <div class="max-w-md w-full bg-white rounded-2xl border border-slate-200 p-8 text-center shadow-sm space-y-4">
+    <div class="w-14 h-14 rounded-2xl bg-blue-600 text-white text-xl font-extrabold flex items-center justify-center mx-auto">404</div>
+    <h1 class="text-xl font-extrabold text-slate-900">Page introuvable</h1>
+    <p class="text-sm text-slate-600">L'adresse demandée n'existe pas ou a été déplacée.</p>
+    <div class="pt-2 flex flex-wrap items-center justify-center gap-3">
+      <a href="/" id="home-link" class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold transition-colors">
+        Retour à l'accueil
+      </a>
+    </div>
+  </div>
+  <script>
+    (function () {
+      // Preserve GitHub Pages project subpath if hosted under username.github.io/repo/
+      var parts = window.location.pathname.split('/').filter(Boolean);
+      if (window.location.hostname.endsWith('github.io') && parts.length >= 1) {
+        document.getElementById('home-link').setAttribute('href', '/' + parts[0] + '/');
+      }
+    })();
+  </script>
+</body>
+</html>
